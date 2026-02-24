@@ -9,32 +9,37 @@ public class InvoiceApp {
 
         while (!choice.equalsIgnoreCase("n")) {
             // get the input from the user
-            System.out.print("Enter customer type (r/c): ");
+            System.out.print("Enter customer type (r/c/t): ");
             String customerType = sc.nextLine();
             
             System.out.print("Enter subtotal:   ");
             double subtotal = Double.parseDouble(sc.nextLine());
-
+        
             // get the discount percent
-            double discountPercent = switch(customerType) {
-                case "r", "R" -> {
-                    if (subtotal >= 250) {
-                        yield .2;
-                    } else if (subtotal >= 100) {
-                        yield .1;
-                    } else {  
-                        yield 0.0;
+            double discountPercent;
+             if (customerType.equalsIgnoreCase("r") && subtotal >= 500) 
+             {
+                  discountPercent = .3; 
                     } 
-                }
-                case "c", "C" -> {
-                    if (subtotal >= 250) {
-                        yield .3;
-                    } else {
-                        yield .2;
-                    }
-                }
-                default -> .1;
-            };
+                    else if (customerType.equalsIgnoreCase("r") && subtotal >= 250) 
+                        {
+                        discountPercent = .25;
+                        } 
+                        else if (customerType.equalsIgnoreCase("c") && subtotal > 0) 
+                        {
+                            discountPercent = .2; 
+                                }
+                                else if (customerType.equalsIgnoreCase("t") && subtotal >= 500){
+                                    discountPercent = .5;
+                                }
+                                    else if (customerType.equalsIgnoreCase("t") && subtotal < 500){
+                                        discountPercent = .4;
+                                }
+                                        else 
+                                        {  
+                                        discountPercent = 0.0;
+                                        } 
+                                
 
             // calculate the discount amount and round to 2 decimals
             double discountAmount = subtotal * discountPercent;
@@ -56,5 +61,6 @@ public class InvoiceApp {
             choice = sc.nextLine();
             System.out.println();
         }
+        sc.close();
     }
 }
